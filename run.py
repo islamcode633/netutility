@@ -8,7 +8,7 @@ import sys
 import pathlib
 from argparse import ArgumentParser
 
-from netmiko.exceptions import (
+from netmiko.exceptions import ( # type: ignore
     NetmikoTimeoutException,
     NetMikoAuthenticationException,
     ConnectionException,
@@ -18,12 +18,12 @@ from netmiko.exceptions import (
 )
 
 try:
-    for module in ['common', 'net_protocols', 'poe', 'scripts']:
+    for module in ['aten_pdu', 'common', 'jrpclib', 'net_protocols', 'poe', 'scripts']:
         sys.path.append(str(pathlib.Path(module)))
-
     import net_protocols.test_cases as tc
     from poe.test_poe import poe_ctl
-
+    # rename
+    import poe.test_init_poe as ts_init_poe
 except ModuleNotFoundError as e:
     print(f"{__file__}: {e}")
     sys.exit(1)
@@ -61,6 +61,9 @@ def parser():
                        help='Temperature sensor testing')
     parse.add_argument('--poe', action='store_true',
                        help='PoE chip testing')
+    parse.add_argument('--ck_init_poe', action='store_true',
+                       help='PoE chip init check during SwitchOS boot')
+    parse.add_argument('--board', action='store_true')
     return parse.parse_args()
 
 
@@ -69,8 +72,8 @@ def run() -> None:
     try:
         args = parser()
         if args.all:
-            for func in [ tc.ssh_ctl, tc.telnet_ctl, tc.lldp_ctl, tc.ipv4_6_ctl,
-                         tc.syslog_ctl, tc.ssl_ctl, tc.snmp_ctl, tc.temp_ctl, ]:
+            for func in [tc.ssh_ctl, tc.telnet_ctl, tc.lldp_ctl, tc.ipv4_6_ctl,
+                        tc.syslog_ctl, tc.ssl_ctl, tc.snmp_ctl, tc.temp_ctl, poe_ctl]:
                 print(func())
         else:
             if args.lldp:
@@ -99,6 +102,10 @@ def run() -> None:
                 tc.temp_ctl()
             if args.poe:
                 poe_ctl()
+            if args.ck_init_poe:
+                ts_init_poe.start()
+            if args.board:
+                tc.headers_of_switch()
 
     except NetmikoTimeoutException:
         print('SSH session timed trying to connect to the device')

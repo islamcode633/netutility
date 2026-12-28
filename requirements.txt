@@ -5,3 +5,4 @@ setuptools==80.9.0
 types-requests==2.32.4.20260107
 typing_extensions==4.13.2
 typing-inspection==0.4.0
+telnetlib3==5.0.3
