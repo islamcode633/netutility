@@ -8,7 +8,7 @@ import sys
 from typing import Dict, Tuple
 from time import sleep
 
-from api import CallProtocol
+from api import get_client, RpcRequest # for annotation
 from methods import PoEMethods
 from parameters import PoEParameters
 from common.utils import processing_result, get_poe_ports_id, pre_config #test_result
@@ -17,7 +17,7 @@ from common.constants import MINIMAL_POWER, PAUSE
 
 def test_seq_activation_ports(
         ports: Tuple[str, ...],
-        client: CallProtocol,
+        client: RpcRequest,
         method: PoEMethods,
         params: PoEParameters,
     ) -> Dict[str, str | int | bool]:
@@ -26,10 +26,10 @@ def test_seq_activation_ports(
     success: int = 0
     failed: int = 0
     for port in ports:
-        client.query(method.SET_CHANGE_PORT_STATE,
+        client.request(method.SET_CHANGE_PORT_STATE,
                         params.set_port_state(port=port, state='enable'))
         sleep(PAUSE)
-        current_power: float = float(client.query(method.GET_INFO_PORT,
+        current_power: float = float(client.request(method.GET_INFO_PORT,
                                                     params.get_port_id(port=port))['Power'])
         if MINIMAL_POWER < current_power:
             success += 1
@@ -44,10 +44,10 @@ def test_seq_activation_ports(
 def poe_ctl():
     """ ... """
     # init of objects required to run the test
-    client: CallProtocol = CallProtocol
+    client: RpcRequest = get_client()
     poe_method: PoEMethods = PoEMethods()
     poe_params: PoEParameters = PoEParameters()
-    poe_ports: Tuple[str, ...] = get_poe_ports_id(client.query(poe_method.GET_INFO_PORT))
+    poe_ports: Tuple[str, ...] = get_poe_ports_id(client.request(poe_method.GET_INFO_PORT))
     # setup stage
     pre_config(poe_ports, client, poe_method, poe_params)
     # run test
