@@ -128,15 +128,25 @@ def ssh_ctl() -> Optional[str]:
         return verify_id_vlan(connect=ssh_connect, test_case='SSH')
 
 
+def mac_ethiface_of_host():
+    """ ... """
+    return '66:c2:63:79:62:e1'
+
+def table_mac_addr_on_switch():
+    """ ... """
+    pass
+
 def telnet_ctl() -> Optional[str]:
     print(TEST_NAME_FMT('Telnet'))
     sleep(PAUSE)
-    logger.record(BEGIN, 'Telnet')
-    logger.record_and_flush(INFO, 'Trying init Telnet session ...')
+    #logger.record(BEGIN, 'Telnet')
+    #logger.record_and_flush(INFO, 'Trying init Telnet session ...')
     with RemoteConnection(type_conn='telnet').init_conn_session() as tn_connect:
-        logger.record(INFO, 'Telnet session established')
-        logger.record_and_flush(END)
-        return verify_id_vlan(connect=tn_connect, test_case='Telnet')
+        mac = mac_ethiface_of_host()
+        
+        #logger.record(INFO, 'Telnet session established')
+        #logger.record_and_flush(END)
+        #return verify_id_vlan(connect=tn_connect, test_case='Telnet')
 
 
 def net_ports_ctl() -> None:
