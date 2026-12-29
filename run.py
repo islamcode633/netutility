@@ -121,8 +121,6 @@ def run() -> None:
                 ' Exception raised for invalid configuration error\n' \
                 ' General exception indicating an error occurred during a Netmiko write operation\n'
             )
-    finally:
-        sys.exit()
 
 
 if __name__ == '__main__':
