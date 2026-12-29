@@ -64,7 +64,10 @@ def get_client() -> RpcRequest:
 
 
 class CallProtocol:
-    """ API for exec rpc requests """
+    """
+    API for executing RPC requests
+     when no parameters are passed
+    """
 
     _client: Optional[RpcRequest] = None
 
