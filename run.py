@@ -63,7 +63,7 @@ def parser():
                        help='PoE chip testing')
     parse.add_argument('--ck_init_poe', action='store_true',
                        help='PoE chip init check during SwitchOS boot')
-    parse.add_argument('--board', action='store_true')
+    parse.add_argument('--board', action='store_true') # --board no test
     return parse.parse_args()
 
 

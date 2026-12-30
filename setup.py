@@ -17,9 +17,9 @@ class Check:
     @classmethod
     def is_expected_pyvers(cls) -> bool:
         """ Checking for the required Python interpreter version """
-        if sys.version_info.major == 3 and sys.version_info.minor >= 10:
+        if sys.version_info.major == 3 and sys.version_info.minor >= 11:
             return True
-        raise PyVersionError("Install Python interpreter version 3.10 or higher !")
+        raise PyVersionError("Install Python interpreter version 3.11 or higher !")
 
     @classmethod
     def is_linux_platform(cls) -> bool:
