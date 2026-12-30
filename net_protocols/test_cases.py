@@ -38,7 +38,7 @@ from common.exceptions import (
     GenSSLCertError,
     ProcessError
 )
-from jrpclib import StatusSwitch, StatusBoard
+from jrpclib import StatusSwitch, VersionBoard, StatusBoard
 from methods import TemperatureMethod
 from api import CallProtocol
 from common.constants import (
@@ -57,13 +57,14 @@ def headers_of_switch():
     """ Mock func for write fields in result_test.log """
     try:
         with RemoteConnection().init_conn_session() as ssh_conn:
-            print(f"BoardType: {StatusSwitch.get('board_type')}")
+            print(f"Board type: {StatusSwitch.get('board_type')}")
+            print(f"Product version: {VersionBoard.get('prod_version')}")
             print(f"MAC: {StatusBoard.get('mac')}")
             print(f"Serial: {StatusBoard.get('serial')}")
-            print(f"ChipId: {StatusSwitch.get('chip_id')}")
-            print(f"Port Count: {StatusSwitch.get('port_cnt')}")
-            print(f"FW Version: {StatusSwitch.get('fw_version')}")
+            print(f"FW version: {StatusSwitch.get('fw_version')}")
             print(f"MCU: {ssh_conn.send_command('show mcu version')}")
+            print(f"Chip ID: {StatusSwitch.get('chip_id')}")
+            print(f"Port count: {StatusSwitch.get('port_cnt')}")
     except KeyError as e:
         print(f"{e}")
 
